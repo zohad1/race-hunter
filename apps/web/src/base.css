@@ -1,0 +1,70 @@
+:root {
+  /* A blue running track, as in Berlin. It turns red when a rule is broken. */
+  --track: #1c62b8;
+  --track-line: #ffffff;
+  --broken: #d4301f;
+  --one: #ffd21a;
+  --two: #ffffff;
+  --ink: #0b1f3a;
+  --soft: #50617a;
+  --page: #f6f8fb;
+  --rule: #c9d3e0;
+
+  --sans: "Saira Variable", "Arial Narrow", sans-serif;
+  --code: "Martian Mono Variable", Consolas, monospace;
+  --gutter: clamp(16px, 3.2vw, 52px);
+
+  color: var(--ink);
+  background: var(--page);
+  font: 17px / 1.45 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore-start lint/complexity/noImportantStyles: must beat every component style */
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    /* biome-ignore-end lint/complexity/noImportantStyles: end of override */
+  }
+}
