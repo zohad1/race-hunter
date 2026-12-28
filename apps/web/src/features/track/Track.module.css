@@ -1,0 +1,260 @@
+.track {
+  --field: var(--track);
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(190px, 250px);
+  color: #fff;
+  background: var(--field);
+  border-block: 5px solid var(--track-line);
+  outline: 14px solid var(--field);
+  outline-offset: -1px;
+  margin: 14px 0;
+  transition:
+    background 220ms,
+    outline-color 220ms;
+}
+
+.track[data-broken] {
+  --field: var(--broken);
+}
+
+.names {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+}
+
+.names span {
+  display: grid;
+  place-items: center start;
+  min-width: 128px;
+  padding: 0 20px 0 var(--gutter);
+  font-size: 34px;
+  font-weight: 800;
+  font-stretch: 62%;
+}
+
+.names span + span,
+.lanes::before {
+  border-top: 5px solid var(--track-line);
+}
+
+.lanes {
+  position: relative;
+  display: grid;
+  grid-template-rows: 116px 116px;
+  grid-template-columns: repeat(var(--slots), minmax(0, 1fr));
+  border-inline: 5px solid var(--track-line);
+}
+
+/* The line between the two lanes. */
+.lanes::before {
+  position: absolute;
+  top: calc(50% - 2.5px);
+  right: 0;
+  left: 0;
+  content: "";
+}
+
+/* How far time has come. */
+.head {
+  z-index: 0;
+  grid-row: 1 / 3;
+  grid-column: 1 / calc(var(--slot) + 1);
+  background: rgb(255 255 255 / 0.1);
+  border-right: 2px solid rgb(255 255 255 / 0.65);
+  pointer-events: none;
+}
+
+.step {
+  z-index: 1;
+  display: grid;
+  grid-row: var(--lane);
+  grid-column: var(--slot);
+  place-items: center;
+  min-width: 0;
+  margin: 14px 9px;
+  padding: 4px 10px;
+  container-type: inline-size;
+  color: var(--ink);
+  cursor: grab;
+  background: none;
+  border: 0;
+  isolation: isolate;
+  touch-action: none;
+  user-select: none;
+}
+
+/* Leaning forward, like somebody who runs. */
+.step::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background: var(--one);
+  border-radius: 3px;
+  transform: skewX(-9deg);
+}
+
+.step {
+  position: relative;
+}
+
+.step[data-lane="1"]::before {
+  background: var(--two);
+}
+
+.step span {
+  /* Smaller words when many steps share the track. */
+  font-size: clamp(14px, 16cqi, 20px);
+  font-weight: 620;
+  font-stretch: 78%;
+  line-height: 1.12;
+  overflow-wrap: break-word;
+}
+
+.step[data-state="waits"] {
+  color: #fff;
+}
+
+.step[data-state="waits"]::before {
+  background: none;
+  border: 3px dashed var(--one);
+}
+
+.step[data-state="waits"][data-lane="1"]::before {
+  border-color: var(--two);
+}
+
+.step[data-state="refused"]::before {
+  background: repeating-linear-gradient(-52deg, #fff 0 12px, #ffd9d2 12px 24px);
+}
+
+.step[data-later] {
+  opacity: 0.42;
+}
+
+.step[data-held] {
+  cursor: grabbing;
+}
+
+.step[data-held]::before,
+.step:hover::before {
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.4);
+}
+
+.step:focus-visible {
+  outline: 0;
+}
+
+.step:focus-visible::before {
+  box-shadow:
+    0 0 0 3px var(--ink),
+    0 0 0 6px #fff;
+}
+
+.finish {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 14px 20px;
+}
+
+.verdict {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 750;
+  font-stretch: 78%;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.finish button {
+  flex: none;
+  min-height: 42px;
+  padding: 0 16px;
+  font-weight: 620;
+  color: var(--ink);
+  background: #fff;
+  border: 0;
+  border-radius: 3px;
+}
+
+.finish button:hover {
+  background: var(--one);
+}
+
+@media (max-width: 1100px) {
+  .track {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .names span {
+    min-width: 0;
+    font-size: 26px;
+  }
+
+  .finish {
+    flex-direction: row;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px var(--gutter);
+    border-top: 5px solid var(--track-line);
+  }
+}
+
+/* On a phone, time runs down. */
+@media (max-width: 760px) {
+  .track {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .names {
+    grid-template-rows: none;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 5px solid var(--track-line);
+  }
+
+  .names span {
+    place-items: center;
+    padding: 6px;
+  }
+
+  .names span + span {
+    border-top: 0;
+    border-left: 5px solid var(--track-line);
+  }
+
+  .lanes {
+    grid-template-rows: repeat(var(--slots), 58px);
+    grid-template-columns: 1fr 1fr;
+    border-inline: 0;
+  }
+
+  .lanes::before {
+    top: 0;
+    bottom: 0;
+    left: calc(50% - 2.5px);
+    border-top: 0;
+    border-left: 5px solid var(--track-line);
+  }
+
+  .head {
+    grid-row: 1 / calc(var(--slot) + 1);
+    grid-column: 1 / 3;
+    border-right: 0;
+    border-bottom: 2px solid rgb(255 255 255 / 0.65);
+  }
+
+  .step {
+    grid-row: var(--slot);
+    grid-column: var(--lane);
+    margin: 5px 14px;
+  }
+
+  .step span {
+    font-size: 16px;
+  }
+}

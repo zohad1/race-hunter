@@ -38,6 +38,8 @@ export interface Moment {
 }
 
 export interface Run {
+  /** The tables before anybody did anything. */
+  start: Contents;
   moments: Moment[];
   endings: (Ending | null)[];
   /** People who can take the next turn. Empty when everything is over. */
@@ -86,6 +88,7 @@ class Player {
   }
 
   play(order: Order): Run {
+    const start = this.database.contents();
     for (const index of order) {
       const lane = this.lanes[index];
       if (lane && this.isReady(lane)) this.turn(lane);
@@ -98,6 +101,7 @@ class Player {
       ]),
     );
     return {
+      start,
       moments: this.moments,
       endings: this.lanes.map(({ ending }) => ending),
       ready: this.lanes.filter((lane) => this.isReady(lane)).map(({ index }) => index),

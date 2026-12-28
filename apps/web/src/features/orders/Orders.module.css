@@ -1,0 +1,58 @@
+.title {
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 720;
+  font-stretch: 85%;
+  line-height: 1.15;
+}
+
+.orders {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 7px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.order {
+  display: block;
+  width: 100%;
+  height: 34px;
+  padding: 3px;
+  background: var(--track);
+  border: 0;
+  border-radius: 2px;
+}
+
+.order[data-broken] {
+  background: var(--broken);
+}
+
+.order[aria-pressed="true"] {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.order:hover {
+  filter: brightness(1.15);
+}
+
+.order svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.one {
+  fill: var(--one);
+}
+
+.two {
+  fill: var(--two);
+}
+
+.more {
+  margin: 8px 0 0;
+  font-size: 15px;
+}
