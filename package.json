@@ -1,6 +1,6 @@
 {
   "name": "race-hunter",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Watch two people buy the same last ticket, then find the fix that holds in every possible order.",
   "license": "MIT",

@@ -1,0 +1,48 @@
+.real {
+  padding: 26px var(--gutter) 30px;
+  border-top: 1px solid var(--rule);
+}
+
+.real h2 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 740;
+  font-stretch: 80%;
+  line-height: 1.1;
+}
+
+.real p {
+  max-width: 68ch;
+  margin: 6px 0 0;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.buttons button {
+  min-height: 46px;
+  padding: 0 18px;
+  font-weight: 620;
+  color: #fff;
+  background: var(--track);
+  border: 0;
+  border-radius: 3px;
+}
+
+.buttons button:hover {
+  background: #134c93;
+}
+
+.buttons button:disabled {
+  opacity: 0.6;
+}
+
+.buttons p {
+  flex-basis: 100%;
+  min-height: 1.5em;
+  font-weight: 620;
+}
