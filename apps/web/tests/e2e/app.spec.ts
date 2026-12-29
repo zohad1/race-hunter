@@ -20,6 +20,9 @@ test('is repaired by dragging a step', async ({ page }) => {
   // Ayesha finishes writing before Bilal looks.
   const late = track(page).getByRole('button', { name: 'Ayesha writes stock 0 again' });
   const early = steps(page).nth(1);
+  await late.waitFor();
+  // Letters of another width would move the steps while they are dragged.
+  await page.evaluate(() => document.fonts.ready);
   const [from, to] = [await late.boundingBox(), await early.boundingBox()];
   if (!from || !to) throw new Error('no steps');
   const middle = (box: typeof from) => [box.x + box.width / 2, box.y + box.height / 2] as const;

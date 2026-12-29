@@ -2,6 +2,8 @@
 
 **Sell the last ticket twice, then fix it.** Two people press Buy at the same time. Drag their steps through time until the shop breaks, and find the code that holds in every possible order.
 
+**[Open race-hunter.vercel.app](https://race-hunter.vercel.app)**
+
 [![CI](https://github.com/zohad1/race-hunter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zohad1/race-hunter/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-1c62b8)](LICENSE)
 
